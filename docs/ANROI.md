@@ -18,7 +18,7 @@ cd Anroi
 node cli/anroi.mjs doctor
 ```
 
-Linux/WSL2: chuẩn bị dependencies unkernel, WASMDROID_ANDROID_KERNEL, WASMDROID_IMAGE_DIR (android.erofs, android.id), KW_KERNEL, KW_DISTROS, KW_GL, SET_DIR (snapshot và manifest) như README upstream. Dùng bản build phù hợp hash kernel. Không đặt KW_WISP nếu muốn tắt mạng guest. Snapshot tooling upstream chưa đầy đủ. Captcha/test mode upstream có thể cần mạng; không cam kết offline tuyệt đối.
+Linux/WSL2: chuẩn bị dependencies unkernel, WASMDROID_ANDROID_KERNEL, WASMDROID_IMAGE_DIR (android.erofs, android.id), KW_KERNEL, KW_DISTROS, KW_GL, SET_DIR (snapshot và manifest) như README upstream. Dùng bản build phù hợp hash kernel. Không đặt KW_WISP nếu muốn tắt mạng guest. Snapshot tooling upstream chưa đầy đủ. SET_DIR có thể chứa trực tiếp <resolution>/<look>/ hoặc v5/<resolution>/<look>/; cần manifest JSON tương ứng. Captcha/test mode upstream có thể cần mạng; không cam kết offline tuyệt đối.
 
 ```bash
 bash site/build-site.sh

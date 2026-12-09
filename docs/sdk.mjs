@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 export const VERSION="1.0.0-rc.1";
 export const LOCAL_URL="http://127.0.0.1:8497/";
-export const PROFILES=Object.freeze(Array.from({length:17},(_,i)=>Object.freeze({android:17-i,api:[37,36,35,34,33,32,30,29,28,27,25,23,22,19,18,10,4][i],status:i===0?"upstream":"unavailable",abi:i===0?"arm64-v8a":null})));
+export const PROFILES=Object.freeze(Array.from({length:17},(_,i)=>Object.freeze({android:17-i,api:i===0?37:null,status:i===0?"upstream":"unavailable",abi:i===0?"arm64-v8a":null})));
 /* Bounded ZIP central-directory inspection; never decompresses or executes entries. */
 const MAX_DIR=16*1024*1024,MAX_ENTRIES=30000;
 const read=async(blob,offset,len)=>new DataView(await blob.slice(offset,offset+len).arrayBuffer());

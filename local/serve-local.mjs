@@ -44,8 +44,18 @@ let t0 = 0;
 const bucket = fileBucket((key) => {
 	if (/^distros\/android(-[0-9a-f]{16})?\.erofs$/.test(key)) return IMAGE; // v1's name, or one named by image id
 	if (!key.startsWith("lineage/")) return null;
-	const file = path.resolve(SET, key.slice("lineage/".length));
-	return file.startsWith(SET + path.sep) ? file : null;
+	const rel = key.slice("lineage/".length);
+	const candidates = [rel, ...(rel.startsWith("v5/") ? [rel.slice(3)] : [])];
+	for (const item of candidates) {
+		const file = path.resolve(SET, item);
+		if (file.startsWith(SET + path.sep) && existsSync(file)) return file;
+	}
+	// Production serves manifest JSON from static assets; support the same layout locally.
+	if (rel.endsWith(".json")) {
+		const file = path.resolve(SITE, "lineage", rel);
+		if (file.startsWith(path.join(SITE, "lineage") + path.sep) && existsSync(file)) return file;
+	}
+	return null;
 });
 const env = { BUCKET: bucket, COOKIE_KEY };
 
