@@ -1,0 +1,18 @@
+name: Anroi overlay
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  overlay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test site/localize-vi.test.mjs
+      - run: node site/localize-vi.mjs unkernel --check
+      - run: node site/localize-vi.mjs unkernel && node site/localize-vi.mjs unkernel --check
+      - run: bash -n site/build-site.sh

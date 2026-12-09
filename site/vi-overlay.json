@@ -175,6 +175,10 @@
     [
       "aria-label=\"Site links\"",
       "aria-label=\"Liên kết dự án\""
+    ],
+    [
+      "import { SITE } from \"../../wasmdroid.ts\";\n",
+      "// Anroi uses its own repository link.\n"
     ]
   ],
   "web/src/components/android/Landing.tsx": [
