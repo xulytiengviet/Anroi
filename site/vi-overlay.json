@@ -1,0 +1,374 @@
+{
+  "web/android.html": [
+    [
+      "<html lang=\"en\">",
+      "<html lang=\"vi\">"
+    ],
+    [
+      "<title>wasmdroid</title>",
+      "<title>Anroi — Android WebAssembly Studio</title>"
+    ],
+    [
+      "wasmdroid: loading…",
+      "Anroi: đang tải…"
+    ],
+    [
+      "wasmdroid needs JavaScript: turn it on, then reload the page.",
+      "Anroi cần JavaScript. Hãy bật và tải lại trang."
+    ],
+    [
+      "\"The page did not load\"",
+      "\"Không tải được trang\""
+    ],
+    [
+      "\"Reload the page\"",
+      "\"Tải lại trang\""
+    ]
+  ],
+  "web/src/wasmdroid-text.ts": [
+    [
+      "\"Android, running entirely in your browser.\"",
+      "\"Android chạy ngay trong trình duyệt.\""
+    ],
+    [
+      "\"A real Android 17 phone, booted inside this tab. No app to install, no server running it: Linux compiled to WebAssembly runs it on your own device.\"",
+      "\"Android 17 thực, chạy trên thiết bị của bạn bằng WebAssembly. Kéo thả APK ARM64 để thử nghiệm ứng dụng CVNSS4.0.\""
+    ],
+    [
+      "[\"Your browser\", \"Linux in WebAssembly\", \"Android 17\", \"your screen\"]",
+      "[\"Trình duyệt\", \"Linux qua WebAssembly\", \"Android 17\", \"Màn hình\"]"
+    ],
+    [
+      "\"Chrome or Edge on a computer, or Chrome on an Android phone\"",
+      "\"Chrome hoặc Edge trên máy tính; Chrome trên Android\""
+    ],
+    [
+      "\"built on unkernel · open source\"",
+      "\"Anroi · kế thừa wasmdroid và unkernel · mã nguồn mở\""
+    ],
+    [
+      "\"Email us the report\"",
+      "\"Gửi báo cáo qua email\""
+    ],
+    [
+      "\"Report a problem\"",
+      "\"Báo lỗi\""
+    ],
+    [
+      "\"open in Gmail\"",
+      "\"Mở Gmail\""
+    ],
+    [
+      "\"This device's GPU cannot run wasmdroid yet.\"",
+      "\"GPU của thiết bị chưa hỗ trợ Anroi.\""
+    ],
+    [
+      "\"The phone's internet goes through wasmdroid's server in Finland. Each visitor gets up to 3 MB/s.\"",
+      "\"Mạng của Android chỉ hoạt động nếu bản triển khai cấu hình Wisp. Khi bật, lưu lượng đi qua máy chủ proxy. APK được chuyển vào Android trên thiết bị.\""
+    ],
+    [
+      "\"Single .apk files built for 64-bit ARM phones (arm64-v8a), or apps with no native code, such as most open-source apps from F-Droid.\"",
+      "\"APK đơn hỗ trợ ARM64 (arm64-v8a) hoặc ứng dụng không có mã native, chẳng hạn nhiều ứng dụng F-Droid.\""
+    ],
+    [
+      "\"Apps that need a Google account (microG stands in for Google Play services, with no Google sign-in).\"",
+      "\"Ứng dụng yêu cầu tài khoản Google (microG không hỗ trợ đăng nhập Google tại đây).\""
+    ],
+    [
+      "\"Split bundles (.apks, .xapk, .aab).\"",
+      "\"Gói chia nhỏ (.apks, .xapk, .aab).\""
+    ],
+    [
+      "\"Games that need Vulkan or OpenGL ES newer than 3.0.\"",
+      "\"Trò chơi cần Vulkan hoặc OpenGL ES mới hơn 3.0.\""
+    ],
+    [
+      "\"Camera, GPS, calls and SMS.\"",
+      "\"Camera, GPS, cuộc gọi và SMS.\""
+    ],
+    [
+      "\"32-bit-only apps (the kernel has no AArch32).\"",
+      "\"Ứng dụng chỉ hỗ trợ 32 bit (không có AArch32).\""
+    ],
+    [
+      "\"Delete\"",
+      "\"Xóa\""
+    ],
+    [
+      "\"Cancel\"",
+      "\"Hủy\""
+    ],
+    [
+      "\"Download again\"",
+      "\"Tải lại dữ liệu\""
+    ],
+    [
+      "\"Restart Android\"",
+      "\"Khởi động lại Android\""
+    ],
+    [
+      "\"Restart Android?\"",
+      "\"Khởi động lại Android?\""
+    ],
+    [
+      "\"Starts again from the saved home screen. Apps you installed are gone.\"",
+      "\"Khởi động từ màn hình đã lưu; ứng dụng vừa cài sẽ mất.\""
+    ],
+    [
+      "\"Delete download\"",
+      "\"Xóa dữ liệu tải về\""
+    ],
+    [
+      "\"kept in this browser\"",
+      "\"Đã lưu trong trình duyệt\""
+    ],
+    [
+      "\"Checking you're human…\"",
+      "\"Đang xác minh người dùng…\""
+    ],
+    [
+      "title: \"Start\"",
+      "title: \"Bắt đầu\""
+    ],
+    [
+      "\"Downloads again on your next visit\"",
+      "\"Sẽ tải lại ở lần truy cập sau\""
+    ],
+    [
+      "title: \"Starting…\"",
+      "title: \"Đang khởi động…\""
+    ],
+    [
+      "Getting your phone · ${MB(c.got)} of ${MB(c.total)} MB",
+      "Đang tải Android · ${MB(c.got)} / ${MB(c.total)} MB"
+    ],
+    [
+      "Kept in your browser for your next visit",
+      "Đã lưu trong trình duyệt cho lần sau"
+    ],
+    [
+      "\"Deleted. Nothing is kept in this browser.\"",
+      "\"Đã xóa dữ liệu tải về.\""
+    ]
+  ],
+  "web/src/components/android/BrandRow.tsx": [
+    [
+      "wasm<span>droid</span>",
+      "An<span>roi</span>"
+    ],
+    [
+      ">How it works</a>",
+      ">Cách hoạt động</a>"
+    ],
+    [
+      "href={SITE.source[0].href}",
+      "href=\"https://github.com/xulytiengviet/Anroi\""
+    ],
+    [
+      ">Source</a>",
+      ">Mã nguồn</a>"
+    ],
+    [
+      ">About</button>",
+      ">Giới thiệu</button>"
+    ],
+    [
+      "aria-label=\"Site links\"",
+      "aria-label=\"Liên kết dự án\""
+    ],
+    [
+      "import { SITE } from \"../../wasmdroid.ts\";\n",
+      "// Anroi uses its own repository link.\n"
+    ]
+  ],
+  "web/src/components/android/Landing.tsx": [
+    [
+      ">Screen</span>",
+      ">Màn hình</span>"
+    ],
+    [
+      ">Download</span>",
+      ">Tải dữ liệu</span>"
+    ]
+  ],
+  "web/src/components/android/PhoneRow.tsx": [
+    [
+      "/>Back<kbd",
+      "/>Quay lại<kbd"
+    ],
+    [
+      "/>Home</button>",
+      "/>Trang chủ</button>"
+    ],
+    [
+      "/>Apps</button>",
+      "/>Ứng dụng</button>"
+    ],
+    [
+      "\"Install APK\"",
+      "\"Cài APK\""
+    ],
+    [
+      "/>Look</button>",
+      "/>Giao diện</button>"
+    ],
+    [
+      "/>Full screen</button>",
+      "/>Toàn màn hình</button>"
+    ],
+    [
+      "/>Off</button>",
+      "/>Tắt</button>"
+    ],
+    [
+      "\"Will my app work?\"",
+      "\"APK có tương thích?\""
+    ],
+    [
+      "\"More\"",
+      "\"Thêm\""
+    ]
+  ],
+  "web/src/components/android/ApkPanel.tsx": [
+    [
+      "\"Will my app work?\"",
+      "\"APK có tương thích?\""
+    ],
+    [
+      ">Will my app work?</h2>",
+      ">APK có tương thích?</h2>"
+    ],
+    [
+      ">Works</h3>",
+      ">Hỗ trợ</h3>"
+    ],
+    [
+      ">Does not work</h3>",
+      ">Chưa hỗ trợ</h3>"
+    ],
+    [
+      ">Close</button>",
+      ">Đóng</button>"
+    ]
+  ],
+  "web/src/components/android/SettingsPopover.tsx": [
+    [
+      "\"Auto\"",
+      "\"Tự động\""
+    ],
+    [
+      "\"Dark\"",
+      "\"Tối\""
+    ],
+    [
+      "\"Light\"",
+      "\"Sáng\""
+    ],
+    [
+      ">Screen</span>",
+      ">Màn hình</span>"
+    ],
+    [
+      ">Look</span>",
+      ">Giao diện</span>"
+    ],
+    [
+      ">Will my app work?</button>",
+      ">APK có tương thích?</button>"
+    ],
+    [
+      ">Details</button>",
+      ">Chi tiết</button>"
+    ],
+    [
+      "\n\t\t\t\t\tAdvanced\n",
+      "\n\t\t\t\t\tNâng cao\n"
+    ],
+    [
+      ">Close</button>",
+      ">Đóng</button>"
+    ],
+    [
+      ">Save snapshot</button>",
+      ">Lưu snapshot</button>"
+    ],
+    [
+      ">Sync disk</button>",
+      ">Đồng bộ đĩa</button>"
+    ],
+    [
+      ">Stop</button>",
+      ">Dừng</button>"
+    ]
+  ],
+  "web/src/components/android/Circle.tsx": [
+    [
+      ">Boot fresh</button>",
+      ">Khởi động mới</button>"
+    ],
+    [
+      ">Copy link</button>",
+      ">Sao chép liên kết</button>"
+    ],
+    [
+      ">Retry</button>",
+      ">Thử lại</button>"
+    ]
+  ],
+  "web/src/components/android/AboutSheet.tsx": [
+    [
+      "title=\"About wasmdroid\"",
+      "title=\"Giới thiệu Anroi\""
+    ],
+    [
+      "msg=\"LineageOS 24 (Android 17) on a real Linux kernel compiled to WebAssembly. It runs here, in this browser tab.\"",
+      "msg=\"Anroi kế thừa Wasmdroid: LineageOS 24 (Android 17) trên nhân Linux thực, biên dịch sang WebAssembly. Ưu tiên thử nghiệm ứng dụng CVNSS4.0.\""
+    ],
+    [
+      ">Close</AlertButton>",
+      ">Đóng</AlertButton>"
+    ],
+    [
+      ">Using the phone</h3>",
+      ">Sử dụng điện thoại</h3>"
+    ],
+    [
+      ">Its apps</h3>",
+      ">Ứng dụng có sẵn</h3>"
+    ],
+    [
+      ">Your own apps</h3>",
+      ">APK của bạn</h3>"
+    ],
+    [
+      ">What it needs</h3>",
+      ">Yêu cầu hệ thống</h3>"
+    ],
+    [
+      ">Credits, source and licences</h3>",
+      ">Nguồn gốc và giấy phép</h3>"
+    ],
+    [
+      "Drop an APK file on the phone, or pick one with Install APK. Android installs it and opens it.",
+      "Kéo thả APK vào điện thoại hoặc chọn Cài APK. Android cài đặt và mở ứng dụng."
+    ],
+    [
+      "An app you install is gone when you reload the page.",
+      "Ứng dụng vừa cài sẽ mất khi tải lại trang."
+    ]
+  ],
+  "web/src/android-apk.ts": [
+    [
+      "[\"package\", \"install\", \"-g\", \"-S\", String(file.size)]",
+      "[\"package\", \"install\", \"-S\", String(file.size)]"
+    ],
+    [
+      "o.setBusy(true, \"Installing…\")",
+      "o.setBusy(true, \"Đang cài…\")"
+    ],
+    [
+      "o.setBusy(false, \"Install APK\")",
+      "o.setBusy(false, \"Cài APK\")"
+    ]
+  ]
+}

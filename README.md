@@ -1,3 +1,9 @@
+# Anroi — Android WebAssembly Studio
+
+Bản phát triển Việt hóa dựa trên Wasmdroid, ưu tiên CVNSS4.0 và xử lý APK cục bộ. Xem [hướng dẫn Anroi](docs/ANROI.md), [trang giới thiệu](docs/index.html) và [tiện ích Chrome](extension/). Runtime Android 17 kế thừa upstream; chưa có kết quả boot/test riêng của Anroi. Giữ nguyên thông tin nguồn và giấy phép bên dưới.
+
+---
+
 # wasmdroid
 
 Android 17 (LineageOS 24) running entirely in a browser tab: https://wasmdroid.dev
