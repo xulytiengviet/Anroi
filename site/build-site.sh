@@ -18,6 +18,7 @@ KERNEL_SHA=${WASMDROID_ANDROID_KERNEL_SHA256:-$(tr -d '[:space:]' <"$R/site/andr
 mkdir -p "$R/logs"
 log=${BUILD_LOG:-$R/logs/build-site.log}
 [ "$(shasum -a 256 "$KERNEL" | cut -d' ' -f1)" = "$KERNEL_SHA" ] || { echo "build-site.sh: the kernel is not $KERNEL_SHA" >&2; exit 1; }
+node "$R/site/localize-vi.mjs" "$T"
 {
 	echo "== build-site: $T at $(git -C "$T" rev-parse --short HEAD), $(date '+%F %T'), image $SERVE ($DISTRO_URL), test key: ${TURNSTILE_TEST:-no}"
 	cd "$T"
