@@ -1,10 +1,10 @@
 {
   "manifest_version": 3,
-  "name": "Anroi — Android Studio",
-  "version": "0.1.0",
-  "description": "Mở Anroi Studio trên máy cục bộ; không yêu cầu quyền truy cập APK.",
+  "name": "Anroi — Universal Android WebAssembly Studio",
+  "version": "1.0.0",
+  "description": "Mở Anroi Studio; không yêu cầu quyền truy cập APK.",
   "action": {
-    "default_title": "Mở Anroi Studio",
+    "default_title": "Anroi Studio",
     "default_popup": "popup.html"
   }
 }

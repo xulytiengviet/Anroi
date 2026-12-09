@@ -1,23 +1,47 @@
-# Anroi v0.1 — Android WebAssembly Studio
+# Anroi v1.0 — Universal Android WebAssembly Studio (1.0.0-rc.1)
 
-Việt hóa giao diện máy chủ trình duyệt, giữ nguyên unkernel, ARM64 JIT, LineageOS 24, WebGL2 và luồng cài APK streaming của Wasmdroid. Không có máy giả lập từ xa. Cấu hình mạng Wisp là tùy chọn; trang upstream có captcha và proxy riêng.
+Biến trình duyệt thành một thiết bị Android ảo, biến APK thành ứng dụng có thể trải nghiệm tức thì, biến CVNSS4.0 thành hệ sinh thái ứng dụng AI tiếng Việt có thể thử nghiệm trên nhiều nền tảng mà không phụ thuộc vào các bộ giả lập truyền thống.
 
-## Chạy cục bộ
+## Kiến trúc và phạm vi
 
-1. `git clone --recurse-submodules https://github.com/xulytiengviet/Anroi.git`.
-2. Chuẩn bị Android kernel, android.erofs/android.id, default kernel, distros, GL build, snapshot sets và manifest theo README upstream. Dùng Linux hoặc WSL2, Node và pnpm theo unkernel.
-3. Cài dependencies theo unkernel. Đặt các biến môi trường theo README gốc. Không đặt KW_WISP nếu muốn tắt mạng guest. Chạy `bash site/build-site.sh` (áp dụng overlay Việt hóa trước build, sửa các file trong submodule; không commit submodule đã sửa).
-4. Chạy `bash local/local.sh up`, mở http://127.0.0.1:8497/ bằng Chrome/Edge tương thích. Chờ tải, chọn Bắt đầu, kéo thả APK đơn hoặc Cài APK. Có thể cần kết nối cho bước captcha/tải ban đầu; offline hoàn toàn chưa kiểm chứng.
-5. Chrome Extension tùy chọn: chrome://extensions → Chế độ nhà phát triển → Tải tiện ích đã giải nén → thư mục extension. Tiện ích không chạy kernel; nó mở Studio.
+- Portal GitHub Pages: giao diện tiếng Việt, kiểm tra APK ZIP/ABI bằng File/Blob API, không upload, không giải nén, không thực thi APK, không xác thực chữ ký hay minSdk.
+- Runtime: Wasmdroid/unkernel đã pin, Android 17 LineageOS 24, ARM64 JIT, WebGL2, OPFS. Chrome Extension là launcher không có quyền truy cập trang/APK. APK thực cài qua luồng upstream sau boot; không tự grant mọi quyền.
+- Runtime Manager: danh mục Android 1–17; chỉ Android 17 có nền tảng upstream. Không có runtime image Anroi đã chứng nhận. Android 32-bit-only và Windows x64 kernel không hỗ trợ.
+- CVNSS4.0 Lab: danh mục nguồn; APK, benchmark và IME tests còn thiếu.
+- SDK: docs/sdk.mjs, CLI Node 22+, manifest SHA-256. Hash tự sinh chỉ bảo vệ đối chiếu tính toàn vẹn, không chứng minh xuất xứ; phải lấy manifest từ nguồn tin cậy.
 
-## Phạm vi
+## Cài runtime cục bộ
 
-Android 17 API 37 là runtime kế thừa; ứng dụng cũ chỉ chạy nếu Android 17 chấp nhận API, ABI và các phụ thuộc. Android 1–16 system image chưa được tích hợp; Android rất cũ chỉ có 32-bit không chạy trực tiếp. Windows x64 kernel không được hỗ trợ. Không hỗ trợ APK chỉ AArch32, split bundles, Google sign-in, camera/GPS/call/SMS theo upstream. Không tự cấp toàn bộ runtime permissions khi cài APK (bỏ -g), không sửa chữ ký hoặc bỏ kiểm tra Android. APK không gửi lên máy chủ qua luồng cài; bản thân ứng dụng có thể truy cập mạng nếu bật Wisp. Không dùng APK nhạy cảm/không tin cậy. Giữ notices MIT/GPL/AOSP gốc.
+```bash
+git clone --recurse-submodules https://github.com/xulytiengviet/Anroi.git
+cd Anroi
+node cli/anroi.mjs doctor
+```
 
-## CVNSS4.0
+Linux/WSL2: chuẩn bị dependencies unkernel, WASMDROID_ANDROID_KERNEL, WASMDROID_IMAGE_DIR (android.erofs, android.id), KW_KERNEL, KW_DISTROS, KW_GL, SET_DIR (snapshot và manifest) như README upstream. Dùng bản build phù hợp hash kernel. Không đặt KW_WISP nếu muốn tắt mạng guest. Snapshot tooling upstream chưa đầy đủ. Captcha/test mode upstream có thể cần mạng; không cam kết offline tuyệt đối.
 
-Ưu tiên APK bộ gõ, chuyển đổi CQN/CVN, G2P, TinyLLM offline. Ma trận thử nghiệm: APK Java/Kotlin thuần, APK NDK arm64-v8a, ứng dụng IME, Unicode/NFC, sao chép/dán, cold/warm start, permission prompts, không gửi APK ra ngoài. Chưa có APK mẫu được cung cấp hoặc kiểm chứng. Không công bố tương thích trước khi chạy test thực.
+```bash
+bash site/build-site.sh
+bash local/local.sh up
+```
 
-## Điều kiện phát hành
+Mở http://127.0.0.1:8497/ bằng Chrome/Edge hiện đại. Chờ runtime tải và boot, kéo APK đơn vào điện thoại. Cài extension qua chrome://extensions → Developer mode → Load unpacked → extension. Extension không bao gồm kernel/image.
 
-Build thành công, boot đến home, APK thực cài và mở, test quyền, xác minh mạng và hash, kiểm tra OPFS, đo RAM/CPU, tái khởi động, xác minh license và nguồn image. Snapshot tooling upstream chưa công bố đầy đủ. Github Pages chỉ phù hợp landing tĩnh, runtime cần COOP/COEP, byte ranges, image/snapshot hosting và session route.
+## SDK / CLI / integrity
+
+```bash
+node cli/anroi.mjs inspect app.apk
+node cli/anroi.mjs profiles
+node cli/anroi.mjs doctor
+node --test tests/sdk.test.mjs site/localize-vi.test.mjs
+```
+
+Nếu đã bố trí runtime ở site/dist, image và set trong một thư mục bundle, dùng `node cli/anroi.mjs manifest <root>` để ghi manifest mới (không ghi đè). Dùng `node cli/anroi.mjs verify <root>` để kiểm tra mọi tệp bằng SHA-256. Không thay thế kiểm thử boot.
+
+## GitHub Pages
+
+Settings → Pages → Build and deployment → Source: GitHub Actions. Workflow pages.yml upload docs và deploy sau unit tests. Hoặc chọn main /docs để phục vụ portal tĩnh; không dùng cả hai chế độ đồng thời. Không deploy runtime qua Pages: cần máy chủ có COOP/COEP, range requests, session API và assets lớn; dùng local/serve-local.mjs hoặc hạ tầng được cấu hình riêng.
+
+## Release gate
+
+RC không phải bản stable: cần build runtime thành công từ artifacts hợp pháp, boot Android, cài/chạy APK ARM64 và Java thuần, thử APK lỗi và quyền, kiểm chứng network/OPFS, đo cold/warm boot và RAM, kiểm tra các CVNSS4.0 APK, kiểm tra bảo mật và giấy phép. Mỗi Android image cũ cần port và test riêng. Không có số benchmark hoặc chứng nhận pentest giả định.

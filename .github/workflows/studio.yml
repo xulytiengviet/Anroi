@@ -1,0 +1,24 @@
+name: Anroi Studio checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  sdk:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/sdk.test.mjs site/localize-vi.test.mjs
+      - run: node --check docs/studio.mjs
+      - run: node cli/anroi.mjs doctor
+      - run: node cli/anroi.mjs profiles
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'Linux'
+        with:
+          name: anroi-chrome-extension
+          path: extension/

@@ -1,6 +1,10 @@
-# Anroi — Android WebAssembly Studio
+# Anroi v1.0 — Universal Android WebAssembly Studio
 
-Bản phát triển Việt hóa dựa trên Wasmdroid, ưu tiên CVNSS4.0 và xử lý APK cục bộ. Xem [hướng dẫn Anroi](docs/ANROI.md), [trang giới thiệu](docs/index.html) và [tiện ích Chrome](extension/). Runtime Android 17 kế thừa upstream; chưa có kết quả boot/test riêng của Anroi. Giữ nguyên thông tin nguồn và giấy phép bên dưới.
+**1.0.0-rc.1** · [Studio](https://xulytiengviet.github.io/Anroi/) · [Hướng dẫn](docs/ANROI.md) · [SDK](docs/sdk.mjs) · [CLI](cli/anroi.mjs) · [Chrome Extension](extension/)
+
+Biến trình duyệt thành một thiết bị Android ảo, biến APK thành ứng dụng có thể trải nghiệm tức thì, biến CVNSS4.0 thành hệ sinh thái ứng dụng AI tiếng Việt có thể thử nghiệm trên nhiều nền tảng mà không phụ thuộc vào các bộ giả lập truyền thống.
+
+Giai đoạn RC: portal/SDK/CLI tách riêng runtime; chưa kiểm chứng boot Anroi, APK thực và offline hoàn toàn. Giữ thông tin nguồn và giấy phép gốc bên dưới.
 
 ---
 
